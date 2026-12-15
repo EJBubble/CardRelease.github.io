@@ -2237,7 +2237,7 @@ body::after {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   overflow: hidden;
 }
 
@@ -2246,16 +2246,8 @@ body::after {
   height: 100%;
   display: block;
   object-fit: cover;
+  object-position: 50% 25%;
   filter: saturate(.58) contrast(1.16) brightness(.72) sepia(.06);
-}
-
-.ting-page .doom-duo-ej {
-  object-position: 50% 38%;
-  border-right: 1px solid rgba(208, 193, 143, .34);
-}
-
-.ting-page .doom-duo-ting {
-  object-position: 50% 28%;
 }
 
 .ting-page .doom-duo::after {
@@ -2263,9 +2255,7 @@ body::after {
   position: absolute;
   z-index: 1;
   inset: 0;
-  background:
-    linear-gradient(90deg, transparent 49.5%, rgba(208, 193, 143, .28) 49.5%, rgba(208, 193, 143, .28) 50.5%, transparent 50.5%),
-    linear-gradient(0deg, rgba(5, 10, 9, .78), transparent 48%);
+  background: linear-gradient(0deg, rgba(5, 10, 9, .78), transparent 48%);
   pointer-events: none;
 }
 
