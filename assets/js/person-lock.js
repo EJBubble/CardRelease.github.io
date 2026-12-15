@@ -5,6 +5,23 @@ if (personLock) {
   const personLockPanel = document.querySelector('[data-person-lock]');
   const personCountdown = document.querySelector('[data-person-countdown]');
   const doomLoader = document.querySelector('.doom-loader');
+  const doomSound = document.querySelector('[data-doom-sound]');
+  let lastCountdownSecond = null;
+  let doomSoundUnlocked = false;
+
+  function playDoomTick() {
+    if (!doomSound || !doomSoundUnlocked) return;
+    doomSound.volume = 0.28;
+    doomSound.currentTime = 0;
+    doomSound.play().catch(() => {});
+  }
+
+  document.addEventListener('pointerdown', () => {
+    doomSoundUnlocked = true;
+  }, { once: true });
+  document.addEventListener('keydown', () => {
+    doomSoundUnlocked = true;
+  }, { once: true });
 
   if (doomLoader) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,6 +67,15 @@ if (personLock) {
       `<div><strong>${String(hours).padStart(2, '0')}</strong><small>時</small></div>` +
       `<div><strong>${String(minutes).padStart(2, '0')}</strong><small>分</small></div>` +
       `<div><strong>${String(seconds).padStart(2, '0')}</strong><small>秒</small></div>`;
+
+    if (lastCountdownSecond !== seconds) {
+      lastCountdownSecond = seconds;
+      personCountdown.classList.toggle('is-urgent', totalSeconds <= 86400);
+      personCountdown.classList.remove('is-ticking');
+      void personCountdown.offsetWidth;
+      personCountdown.classList.add('is-ticking');
+      playDoomTick();
+    }
   }
 
   updatePersonLock();

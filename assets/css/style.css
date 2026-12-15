@@ -1398,18 +1398,101 @@ body::after {
 }
 
 .ting-page .countdown div {
-  border: 1px solid rgba(157, 199, 177, .18);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(157, 199, 177, .26);
   border-radius: 0;
-  background: rgba(157, 199, 177, .035);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 7px, rgba(157, 199, 177, .025) 8px),
+    linear-gradient(135deg, rgba(157, 199, 177, .075), rgba(184, 154, 98, .025));
+  box-shadow:
+    inset 0 0 18px rgba(157, 199, 177, .025),
+    0 0 0 3px rgba(0, 0, 0, .12);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.ting-page .countdown div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--doom-green), transparent);
+  opacity: .65;
+  transform: translateY(-2px);
+}
+
+.ting-page .countdown div::after {
+  content: "";
+  position: absolute;
+  left: -40%;
+  top: 0;
+  width: 36%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(190, 220, 202, .08), transparent);
+  animation: doom-countdown-scan 3.8s linear infinite;
 }
 
 .ting-page .countdown strong {
   color: var(--doom-green);
-  font-family: "Cormorant Garamond", serif;
+  position: relative;
+  z-index: 1;
+  font-family: "Share Tech Mono", "Noto Serif TC", monospace;
+  font-size: clamp(28px, 5.5vw, 44px);
+  letter-spacing: .02em;
+  line-height: .95;
+  text-shadow:
+    0 0 8px rgba(157, 199, 177, .38),
+    2px 0 0 rgba(184, 154, 98, .12);
 }
 
 .ting-page .countdown small {
   color: #82968b;
+  position: relative;
+  z-index: 1;
+  font-family: "Cinzel", "Noto Serif TC", serif;
+  font-size: 10px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
+.ting-page .countdown.is-ticking strong {
+  animation: doom-counter-pulse .34s ease-out;
+}
+
+.ting-page .countdown.is-urgent {
+  filter: drop-shadow(0 0 10px rgba(184, 154, 98, .12));
+}
+
+.ting-page .countdown.is-urgent div {
+  border-color: rgba(184, 154, 98, .42);
+}
+
+.ting-page .countdown.is-urgent strong {
+  color: #d4c58f;
+}
+
+.ting-page .doom-countdown-sound {
+  display: none;
+}
+
+.ting-page .doom-audio-credit {
+  margin: 14px auto 0;
+  display: block;
+  width: fit-content;
+  color: #6f8177;
+  font-family: "Share Tech Mono", "Noto Serif TC", monospace;
+  font-size: 8px;
+  letter-spacing: .06em;
+  text-decoration: none;
+  opacity: .72;
+}
+
+.ting-page .doom-audio-credit:hover,
+.ting-page .doom-audio-credit:focus-visible {
+  color: #b89a62;
+  opacity: 1;
 }
 
 .ting-page .sparkles span {
@@ -1642,7 +1725,7 @@ body::after {
   color: #5d3748;
   background:
     linear-gradient(rgba(255, 248, 251, .72), rgba(255, 240, 246, .82)),
-    url("../images/Background/hello-kitty-pattern.svg") center / 360px 360px repeat,
+    url("../images/Background/hello-kitty-noncommercial.jpg?v=20261215") center / 333px 499px repeat,
     #fff0f6 !important;
   background-attachment: fixed, fixed, fixed;
 }
@@ -1793,6 +1876,22 @@ body::after {
   box-shadow: 0 8px 22px rgba(184, 93, 127, .12);
 }
 
+.kitty-image-credit {
+  position: fixed;
+  z-index: 20;
+  right: 12px;
+  bottom: 10px;
+  max-width: calc(100vw - 24px);
+  padding: 5px 9px;
+  border: 1px solid rgba(202, 102, 142, .14);
+  border-radius: 999px;
+  color: #9d5b74;
+  background: rgba(255, 248, 251, .82);
+  font-size: 10px;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+}
+
 .weng-page .close-card,
 .weng-page .back-to-card {
   border: 1px solid #bd6d8a;
@@ -1809,7 +1908,7 @@ body::after {
 
 @media (max-width: 680px) {
   .weng-page {
-    background-size: 280px 280px, 280px 280px, auto;
+    background-size: 250px 375px, 250px 375px, auto;
   }
 
   .weng-page .gift-stage {
@@ -1926,6 +2025,126 @@ body::after {
 
   .weng-page .final-card {
     z-index: 30;
+  }
+}
+
+/* 靖雯：Hello Kitty 載入動畫 */
+.kitty-loader {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  overflow: hidden;
+  color: #bd6687;
+  background:
+    radial-gradient(circle at 50% 43%, rgba(255, 255, 255, .96) 0 0, rgba(255, 255, 255, .72) 18%, transparent 42%),
+    linear-gradient(145deg, #fff8fb 0%, #ffeaf3 58%, #ffdce9 100%);
+  transition: opacity .65s ease, visibility .65s ease, transform .65s cubic-bezier(.2,.8,.2,1);
+}
+
+.kitty-loader.is-loaded {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.04);
+}
+
+.kitty-loader-image {
+  width: min(280px, 64vw);
+  height: min(280px, 64vw);
+  display: block;
+  margin-bottom: 10px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(201, 79, 126, .18));
+  transform-origin: center bottom;
+  animation: kitty-loader-bounce 1.25s ease-in-out infinite alternate;
+}
+
+.kitty-loader-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.kitty-loader-hearts span {
+  position: absolute;
+  color: #ef9bb7;
+  font-size: 18px;
+  opacity: .38;
+  animation: kitty-heart-float 2.8s ease-in-out infinite alternate;
+}
+
+.kitty-loader-hearts span:nth-child(1) { left: 18%; top: 18%; }
+.kitty-loader-hearts span:nth-child(2) { right: 20%; top: 25%; animation-delay: -.6s; }
+.kitty-loader-hearts span:nth-child(3) { left: 25%; bottom: 18%; animation-delay: -1.2s; }
+.kitty-loader-hearts span:nth-child(4) { right: 16%; bottom: 24%; animation-delay: -1.8s; }
+.kitty-loader-hearts span:nth-child(5) { left: 50%; top: 12%; animation-delay: -2.2s; }
+
+.kitty-loader p {
+  margin: 4px 0 5px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .28em;
+  color: #cf718f;
+}
+
+.kitty-loader strong {
+  color: #704755;
+  font-size: 13px;
+  letter-spacing: .12em;
+}
+
+.kitty-loader-progress {
+  width: 220px;
+  height: 5px;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(202, 102, 142, .12);
+}
+
+.kitty-loader-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ef9bb7, #ca668e);
+  box-shadow: 0 0 12px rgba(202, 102, 142, .32);
+  transform-origin: left;
+  animation: kitty-load 2.1s ease-in-out forwards;
+}
+
+@keyframes kitty-loader-bounce {
+  from { transform: translateY(0) rotate(-1deg); }
+  to { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes kitty-heart-float {
+  from { transform: translateY(8px) scale(.9); }
+  to { transform: translateY(-12px) scale(1.12); }
+}
+
+@keyframes kitty-blink {
+  0%, 45%, 50%, 100% { transform: scaleY(1); }
+  47%, 48% { transform: scaleY(.08); }
+}
+
+@keyframes kitty-bow-pulse {
+  from { transform: scale(.94); }
+  to { transform: scale(1.08); }
+}
+
+@keyframes kitty-load {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kitty-loader *,
+  .kitty-loader-hearts span {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
   }
 }
 
@@ -2110,6 +2329,22 @@ body::after {
 @keyframes doom-load {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+
+@keyframes doom-countdown-scan {
+  from { transform: translateX(-20%); }
+  to { transform: translateX(420%); }
+}
+
+@keyframes doom-counter-pulse {
+  0% { opacity: .4; transform: scale(.94); filter: blur(.4px); }
+  55% { opacity: 1; transform: scale(1.05); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes doom-signal {
+  0%, 100% { opacity: .35; }
+  50% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

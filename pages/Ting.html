@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>豪廷的生日卡片</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+TC:wght@600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css?v=ting-shared-photo-20261215">
 </head>
 <body class="ting-page" data-birthday="12-18" data-name="豪廷">
@@ -32,7 +35,7 @@
         <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
       </div>
       <header class="intro">
-        <p class="eyebrow">LATVERIA // ROYAL DECREE 1218</p>
+        <p class="eyebrow">LATVERIA // ROYAL DECREE</p>
         <h1>末日封印中</h1>
         <p>末日法令尚未解除，登基儀式請稍候</p>
       </header>
@@ -40,7 +43,11 @@
         <div class="lock-icon" aria-hidden="true"><span>D</span></div>
         <p>末日之王 · 豪廷</p>
         <span>王位啟動倒數</span>
+        <audio class="doom-countdown-sound" data-doom-sound preload="auto">
+          <source src="../assets/media/doom-countdown-beep.ogg" type="audio/ogg">
+        </audio>
         <div class="countdown" data-person-countdown aria-label="開啟倒數"></div>
+        <a class="doom-audio-credit" href="https://commons.wikimedia.org/wiki/File:Watch_tick.ogg" target="_blank" rel="noopener noreferrer">倒數音效：Marble Toast，CC0</a>
       </div>
       </div>
       <div data-person-content hidden>
@@ -56,7 +63,7 @@
             <span class="doom-crest" aria-hidden="true">D</span>
             <div class="doom-portrait-label">
               <small>EJ &amp; THE SOVEREIGN</small>
-              <strong>EJ + 豪廷</strong>
+              <strong>兄弟</strong>
             </div>
           </div>
           <div class="doom-copy">
@@ -70,7 +77,7 @@
               接下來的一年順順利利。
             </blockquote>
             <div class="doom-signature">
-              <span>THE DOOM CABINET</span>
+              <span>THE DOOM</span>
               <strong>EJ敬上</strong>
             </div>
             <a class="doom-back" href="../index.html">返回王國地圖</a>

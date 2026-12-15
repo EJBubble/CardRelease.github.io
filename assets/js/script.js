@@ -22,6 +22,14 @@ const countdownHours = document.getElementById('countdownHours');
 const countdownMinutes = document.getElementById('countdownMinutes');
 const countdownSeconds = document.getElementById('countdownSeconds');
 
+const kittyLoader = document.querySelector('.kitty-loader');
+if (kittyLoader) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.setTimeout(() => {
+    kittyLoader.classList.add('is-loaded');
+    window.setTimeout(() => kittyLoader.remove(), reducedMotion ? 0 : 650);
+  }, reducedMotion ? 100 : 2200);
+}
 
 let completed = 0;
 const giftStorageKey = 'card-release-gift-selection';
