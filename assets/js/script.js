@@ -73,9 +73,11 @@ function restoreGiftSelection() {
   if (saved.confirmed) {
     giftChooser.classList.remove('show');
     giftChooser.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('weng-modal-open');
   } else {
     giftChooser.classList.add('show');
     giftChooser.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('weng-modal-open');
   }
 }
 
@@ -164,6 +166,7 @@ buttons.forEach((button) => {
 
 function showCard() {
   finalCard.classList.add('show');
+  document.body.classList.add('weng-modal-open');
   launchConfetti();
 }
 
@@ -173,6 +176,7 @@ closeCard.addEventListener('click', () => {
   finalCard.classList.remove('show');
   giftChooser.classList.add('show');
   giftChooser.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('weng-modal-open');
 });
 
 giftOptions.forEach((option) => {
@@ -210,12 +214,14 @@ confirmGift.addEventListener('click', () => {
   finalCard.classList.remove('show');
   giftChooser.classList.remove('show');
   giftChooser.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('weng-modal-open');
 });
 
 backToCard.addEventListener('click', () => {
   giftChooser.classList.remove('show');
   giftChooser.setAttribute('aria-hidden', 'true');
   finalCard.classList.add('show');
+  document.body.classList.add('weng-modal-open');
   confirmGift.textContent = '確認選擇';
   confirmGift.disabled = true;
   giftOptions.forEach((item) => {

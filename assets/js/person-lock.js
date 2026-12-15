@@ -4,6 +4,15 @@ if (personLock) {
   const personContent = document.querySelector('[data-person-content]');
   const personLockPanel = document.querySelector('[data-person-lock]');
   const personCountdown = document.querySelector('[data-person-countdown]');
+  const doomLoader = document.querySelector('.doom-loader');
+
+  if (doomLoader) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.setTimeout(() => {
+      doomLoader.classList.add('is-loaded');
+      window.setTimeout(() => doomLoader.remove(), reducedMotion ? 0 : 700);
+    }, reducedMotion ? 100 : 2600);
+  }
 
   function previewEnabled() {
     const params = new URLSearchParams(window.location.search);

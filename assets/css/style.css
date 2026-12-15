@@ -1238,3 +1238,1207 @@ body::after {
   width: 100% !important;
   margin-top: 0 !important;
 }
+
+/* 豪廷：末日統治者生日王國 */
+.ting-page {
+  --doom-green: #9dc7b1;
+  --doom-brass: #b89a62;
+  --doom-black: #080d0d;
+  --doom-steel: #1a2523;
+  color: #dce7df;
+  background:
+    linear-gradient(90deg, rgba(5, 10, 9, .96) 0%, rgba(5, 10, 9, .82) 48%, rgba(5, 10, 9, .46) 100%),
+    linear-gradient(rgba(9, 18, 16, .12), rgba(9, 18, 16, .12)),
+    url("../images/Memory/Dooms.png") 78% 22% / cover fixed no-repeat,
+    #080d0d !important;
+  font-family: "Noto Sans TC", "Noto Serif TC", sans-serif;
+}
+
+.ting-page::before,
+.ting-page::after {
+  content: "" !important;
+  display: block !important;
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ting-page::before {
+  inset: 0;
+  width: auto;
+  height: auto;
+  opacity: .12;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 79px, rgba(183, 209, 194, .2) 80px),
+    repeating-linear-gradient(0deg, transparent 0 79px, rgba(183, 209, 194, .14) 80px);
+  mask-image: radial-gradient(circle at center, #000 0 38%, transparent 82%);
+}
+
+.ting-page::after {
+  right: -70px;
+  bottom: -110px;
+  width: 260px;
+  height: 260px;
+  opacity: .18;
+  border: 1px solid var(--doom-green);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 24px transparent,
+    inset 0 0 0 25px var(--doom-green),
+    inset 0 0 0 54px transparent,
+    inset 0 0 0 55px var(--doom-green);
+}
+
+.ting-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 18px;
+  place-items: center;
+  background: transparent;
+}
+
+.ting-stage {
+  width: min(980px, 100%);
+  min-height: min(720px, calc(100vh - 36px));
+  border: 1px solid rgba(157, 199, 177, .32);
+  border-radius: 2px;
+  padding: 44px 48px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .025), transparent 48%),
+    rgba(8, 13, 13, .82);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, .55),
+    inset 0 0 0 8px rgba(184, 154, 98, .025);
+  backdrop-filter: blur(7px);
+  overflow: hidden;
+}
+
+.ting-stage::before,
+.ting-stage::after {
+  content: "";
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-color: var(--doom-brass);
+  opacity: .65;
+  pointer-events: none;
+}
+
+.ting-stage::before {
+  top: 18px;
+  left: 18px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.ting-stage::after {
+  right: 18px;
+  bottom: 18px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.ting-page .intro {
+  max-width: none;
+  border-top: 0;
+  text-align: center;
+  padding-top: 0;
+}
+
+.ting-page .eyebrow {
+  color: var(--doom-brass);
+  font-size: 10px;
+  letter-spacing: .38em;
+}
+
+.ting-page .intro h1 {
+  color: #edf5ef;
+  font-family: "Noto Serif TC", serif;
+  font-size: clamp(52px, 8vw, 88px);
+  font-style: normal;
+  letter-spacing: .08em;
+  text-shadow: 0 0 28px rgba(157, 199, 177, .12);
+}
+
+.ting-page .intro p:last-child {
+  color: #a6b7ad;
+  letter-spacing: .14em;
+}
+
+.ting-page .lock-panel {
+  width: min(520px, 100%);
+  margin-top: 44px;
+  border: 1px solid rgba(157, 199, 177, .22);
+  border-radius: 2px;
+  background: rgba(11, 18, 17, .82);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .24);
+}
+
+.ting-page .lock-icon {
+  width: 82px;
+  height: 82px;
+  color: #121814;
+  border: 1px solid #dac794;
+  background:
+    radial-gradient(circle at 50% 38%, #d1c7a5 0 7%, transparent 8%),
+    linear-gradient(135deg, #b89a62, #6d6045);
+  font-family: "Noto Serif TC", serif;
+  font-size: 31px;
+  box-shadow: 0 0 34px rgba(184, 154, 98, .12);
+}
+
+.ting-page .lock-panel p {
+  color: #edf5ef;
+  letter-spacing: .12em;
+}
+
+.ting-page .lock-panel span {
+  color: #92a79c;
+}
+
+.ting-page .countdown div {
+  border: 1px solid rgba(157, 199, 177, .18);
+  border-radius: 0;
+  background: rgba(157, 199, 177, .035);
+}
+
+.ting-page .countdown strong {
+  color: var(--doom-green);
+  font-family: "Cormorant Garamond", serif;
+}
+
+.ting-page .countdown small {
+  color: #82968b;
+}
+
+.ting-page .sparkles span {
+  color: var(--doom-brass);
+  opacity: .32;
+}
+
+.doom-card {
+  min-height: 590px;
+  display: grid;
+  grid-template-columns: minmax(260px, 44%) 1fr;
+  align-items: stretch;
+  border: 1px solid rgba(157, 199, 177, .24);
+  background: rgba(6, 10, 10, .76);
+}
+
+.doom-portrait {
+  position: relative;
+  min-height: 590px;
+  overflow: hidden;
+  border-right: 1px solid rgba(157, 199, 177, .18);
+}
+
+.doom-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 58%, rgba(6, 10, 10, .88) 100%),
+    linear-gradient(0deg, rgba(6, 10, 10, .62), transparent 46%);
+}
+
+.doom-portrait img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  filter: saturate(.72) contrast(1.12) brightness(.78);
+}
+
+.doom-crest {
+  position: absolute;
+  z-index: 2;
+  right: 24px;
+  bottom: 24px;
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(184, 154, 98, .72);
+  border-radius: 50%;
+  color: #cbb989;
+  background: rgba(7, 11, 10, .84);
+  font-family: "Noto Serif TC", serif;
+  font-size: 27px;
+}
+
+.doom-copy {
+  min-width: 0;
+  padding: clamp(36px, 5vw, 70px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.doom-kicker {
+  margin: 0 0 18px;
+  color: var(--doom-brass);
+  font-size: 10px;
+  letter-spacing: .34em;
+  font-weight: 800;
+}
+
+.doom-copy h1 {
+  margin: 0;
+  color: #edf5ef;
+  font-family: "Noto Serif TC", serif;
+  font-size: clamp(44px, 6vw, 76px);
+  line-height: 1.08;
+  letter-spacing: .06em;
+  text-shadow: 0 0 30px rgba(157, 199, 177, .08);
+}
+
+.doom-subtitle {
+  margin: 14px 0 0;
+  color: #9eb1a6;
+  font-size: 13px;
+  letter-spacing: .12em;
+}
+
+.doom-rule {
+  width: 72px;
+  height: 1px;
+  margin: 30px 0;
+  background: var(--doom-brass);
+}
+
+.doom-copy blockquote {
+  margin: 0;
+  color: #cbd8d0;
+  font-family: "Noto Serif TC", serif;
+  font-size: clamp(16px, 2vw, 22px);
+  line-height: 2.1;
+}
+
+.doom-signature {
+  margin-top: 34px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  color: #82968b;
+}
+
+.doom-signature span {
+  font-size: 9px;
+  letter-spacing: .28em;
+}
+
+.doom-signature strong {
+  color: #cbd8d0;
+  font-family: "Noto Serif TC", serif;
+  font-size: 13px;
+  letter-spacing: .1em;
+}
+
+.doom-back {
+  align-self: flex-start;
+  margin-top: 38px;
+  border: 1px solid rgba(157, 199, 177, .46);
+  border-radius: 0;
+  padding: 12px 18px;
+  color: #d5dfd8;
+  background: transparent;
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-decoration: none;
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.doom-back:hover,
+.doom-back:focus-visible {
+  border-color: var(--doom-green);
+  color: #08100d;
+  background: var(--doom-green);
+  outline: none;
+}
+
+@media (max-width: 680px) {
+  .ting-page {
+    background-position: center top;
+  }
+
+  .ting-shell {
+    padding: 8px;
+  }
+
+  .ting-stage {
+    min-height: calc(100vh - 16px);
+    padding: 28px 14px;
+  }
+
+  .ting-page .intro h1 {
+    font-size: clamp(38px, 13vw, 54px);
+  }
+
+  .ting-page .eyebrow {
+    line-height: 1.8;
+  }
+
+  .ting-page .lock-panel {
+    margin-top: 28px;
+  }
+
+  .doom-card {
+    min-height: 0;
+    grid-template-columns: 1fr;
+  }
+
+  .doom-portrait {
+    min-height: 280px;
+    max-height: 38vh;
+    border-right: 0;
+    border-bottom: 1px solid rgba(157, 199, 177, .18);
+  }
+
+  .doom-portrait::after {
+    background:
+      linear-gradient(0deg, rgba(6, 10, 10, .88), transparent 50%);
+  }
+
+  .doom-copy {
+    padding: 28px 22px 24px;
+  }
+
+  .doom-copy h1 {
+    font-size: clamp(38px, 12vw, 52px);
+  }
+
+  .doom-rule {
+    margin: 20px 0;
+  }
+
+  .doom-copy blockquote {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .doom-signature {
+    margin-top: 22px;
+  }
+
+  .doom-back {
+    margin-top: 24px;
+  }
+
+  .doom-crest {
+    right: 14px;
+    bottom: 14px;
+    width: 58px;
+    height: 58px;
+  }
+}
+
+/* 靖雯：Hello Kitty 粉紅生日背景 */
+.weng-page {
+  --kitty-pink: #ed91b1;
+  --kitty-pink-dark: #ca668e;
+  --kitty-cream: #fff8fb;
+  color: #5d3748;
+  background:
+    linear-gradient(rgba(255, 248, 251, .72), rgba(255, 240, 246, .82)),
+    url("../images/Background/hello-kitty-pattern.svg") center / 360px 360px repeat,
+    #fff0f6 !important;
+  background-attachment: fixed, fixed, fixed;
+}
+
+.weng-page::before,
+.weng-page::after {
+  content: "" !important;
+  display: block !important;
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.weng-page::before {
+  inset: 0;
+  width: auto;
+  height: auto;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.92) 0 8px, transparent 9px),
+    radial-gradient(circle at 88% 70%, rgba(255,255,255,.78) 0 12px, transparent 13px),
+    linear-gradient(135deg, rgba(255,255,255,.18), transparent 48%);
+  background-size: 180px 180px, 240px 240px, auto;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,.8), transparent 88%);
+}
+
+.weng-page::after {
+  display: none !important;
+}
+
+.weng-page .page-shell,
+.weng-page .gift-stage {
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+.weng-page .gift-stage {
+  border: 1px solid rgba(202, 102, 142, .18);
+  border-radius: 28px;
+  background: rgba(255, 250, 252, .82);
+  box-shadow: 0 26px 80px rgba(184, 93, 127, .18);
+  backdrop-filter: blur(10px);
+}
+
+.weng-page .eyebrow,
+.weng-page .wish-message,
+.weng-page .lock-panel span,
+.weng-page .countdown small {
+  color: var(--kitty-pink-dark);
+}
+
+.weng-page .intro h1,
+.weng-page .lock-panel p,
+.weng-page .final-card h2,
+.weng-page .gift-chooser h2 {
+  color: #9e4f70;
+  font-family: "Noto Serif TC", "Noto Sans TC", serif;
+  font-style: normal;
+  letter-spacing: .04em;
+}
+
+.weng-page .intro p:last-child,
+.weng-page .card-copy,
+.weng-page .gift-option small {
+  color: #805b69;
+}
+
+.weng-page .sparkles span {
+  color: #d86f99;
+  opacity: .62;
+}
+
+.weng-page .lock-panel,
+.weng-page .final-card,
+.weng-page .gift-chooser {
+  border: 1px solid rgba(202, 102, 142, .22);
+  border-radius: 24px;
+  background: rgba(255, 248, 251, .94);
+  box-shadow: 0 18px 48px rgba(184, 93, 127, .14);
+}
+
+.weng-page .lock-icon,
+.weng-page .gift-number,
+.weng-page .wish-button.lit,
+.weng-page .confirm-gift {
+  color: #fff;
+  background: linear-gradient(145deg, #f3aec6, #c96e93);
+  box-shadow: 0 10px 24px rgba(199, 104, 144, .22);
+}
+
+.weng-page .countdown div {
+  border: 1px solid rgba(202, 102, 142, .16);
+  border-radius: 14px;
+  background: rgba(255,255,255,.72);
+}
+
+.weng-page .countdown strong {
+  color: var(--kitty-pink-dark);
+}
+
+.weng-page .wish-button {
+  color: #713e52;
+  background: linear-gradient(145deg, #fff, #ffeaf2);
+  box-shadow: inset 0 0 0 1px rgba(202, 102, 142, .14), 0 8px 20px rgba(184, 93, 127, .12);
+}
+
+.weng-page .wish-button span {
+  color: var(--kitty-pink-dark);
+}
+
+.weng-page .wish-button.lit span {
+  color: #fff;
+}
+
+.weng-page .gift-option {
+  border: 1px solid rgba(202, 102, 142, .18);
+  border-radius: 16px;
+  background: rgba(255,255,255,.84);
+}
+
+.weng-page .gift-option.selected,
+.weng-page .gift-option:hover {
+  border-color: var(--kitty-pink-dark);
+  background: #fff4f8;
+  box-shadow: 0 10px 24px rgba(199, 104, 144, .12);
+}
+
+.gift-chooser {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  inset: 50% auto auto 50% !important;
+  transform: translate(-50%, -50%) scale(.7) !important;
+  margin: 0 !important;
+}
+
+.gift-chooser.show {
+  transform: translate(-50%, -50%) scale(1) !important;
+}
+
+.weng-page .home-back {
+  border: 1px solid rgba(202, 102, 142, .22);
+  border-radius: 999px;
+  color: #8b4a64;
+  background: rgba(255, 248, 251, .94);
+  box-shadow: 0 8px 22px rgba(184, 93, 127, .12);
+}
+
+.weng-page .close-card,
+.weng-page .back-to-card {
+  border: 1px solid #bd6d8a;
+  border-radius: 999px;
+  color: #9e4f70;
+  background: #fff4f8;
+}
+
+.weng-page .close-card:hover,
+.weng-page .back-to-card:hover {
+  color: #fff;
+  background: #b95f82;
+}
+
+@media (max-width: 680px) {
+  .weng-page {
+    background-size: 280px 280px, 280px 280px, auto;
+  }
+
+  .weng-page .gift-stage {
+    min-height: calc(100dvh - 20px);
+    width: 100%;
+    padding: 28px 10px 18px;
+    border-radius: 20px;
+  }
+
+  .weng-page .lock-panel,
+  .weng-page .final-card,
+  .weng-page .gift-chooser {
+    border-radius: 18px;
+  }
+
+  .weng-page .gift-chooser,
+  .weng-page .final-card {
+    width: calc(100vw - 20px) !important;
+    max-width: 430px !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 20px) !important;
+    padding: 18px 14px 14px !important;
+    overflow-y: auto;
+  }
+
+  .weng-page .gift-chooser h2 {
+    margin: 0 0 12px;
+    font-size: 29px;
+  }
+
+  .weng-page .gift-options {
+    gap: 8px;
+  }
+
+  .weng-page .gift-option {
+    min-height: 86px;
+    padding: 10px 10px 10px 62px;
+  }
+
+  .weng-page .gift-number {
+    left: 12px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .weng-page .gift-option strong {
+    font-size: 15px;
+  }
+
+  .weng-page .gift-selection {
+    margin: 10px 0 8px;
+  }
+
+  .weng-page .gift-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .weng-page .confirm-gift,
+  .weng-page .back-to-card {
+    width: 100%;
+  }
+
+  .weng-page .final-card {
+    border-width: 6px;
+  }
+
+  .weng-page .birthday-photo,
+  .weng-page .birthday-video {
+    max-height: 150px;
+  }
+}
+
+@media (max-width: 680px) {
+  .weng-page.weng-modal-open {
+    overflow: hidden;
+  }
+
+  .weng-page.weng-modal-open .intro,
+  .weng-page.weng-modal-open .sparkles,
+  .weng-page.weng-modal-open .progress,
+  .weng-page.weng-modal-open .wish-grid,
+  .weng-page.weng-modal-open .wish-message {
+    visibility: hidden;
+  }
+
+  .weng-page .final-card {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    inset: 50% auto auto 50% !important;
+    width: calc(100vw - 20px) !important;
+    max-width: 430px !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 20px) !important;
+    margin: 0 !important;
+    padding: 22px 14px 18px !important;
+    border: 6px solid #fff;
+    border-radius: 18px;
+    overflow-y: auto;
+    transform: translate(-50%, -50%) scale(.7) rotate(-2deg) !important;
+  }
+
+  .weng-page .final-card.show {
+    transform: translate(-50%, -50%) scale(1) rotate(0) !important;
+  }
+
+  .weng-page .gift-chooser {
+    z-index: 30;
+  }
+
+  .weng-page .final-card {
+    z-index: 30;
+  }
+}
+
+/* 豪廷末日博士重製：軍團海報與王國封印 */
+.doom-loader {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  overflow: hidden;
+  color: #d8e7dc;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(123, 168, 146, .14), transparent 22%),
+    linear-gradient(145deg, #050908 0%, #0b1512 58%, #020504 100%);
+  transition: opacity .7s ease, visibility .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.doom-loader.is-loaded {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.04);
+}
+
+.doom-loader-grid {
+  position: absolute;
+  inset: -20%;
+  opacity: .14;
+  background-image:
+    linear-gradient(rgba(157, 199, 177, .28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(157, 199, 177, .28) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(420px) rotateX(62deg) scale(1.4) translateY(25%);
+  animation: doom-grid 2.6s ease-out forwards;
+}
+
+.doom-loader-core {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  display: grid;
+  place-items: center;
+}
+
+.doom-loader-rings {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(157, 199, 177, .22);
+  animation: doom-pulse 1.2s ease-in-out infinite alternate;
+}
+
+.doom-loader-rings span {
+  position: absolute;
+  border: 1px solid rgba(184, 154, 98, .42);
+  border-radius: 50%;
+}
+
+.doom-loader-rings span:nth-child(1) { inset: 18px; border-left-color: transparent; animation: doom-spin 2.4s linear infinite; }
+.doom-loader-rings span:nth-child(2) { inset: 36px; border-right-color: transparent; animation: doom-spin 1.8s linear infinite reverse; }
+.doom-loader-rings span:nth-child(3) { inset: 54px; border-top-color: transparent; animation: doom-spin 1.2s linear infinite; }
+
+.doom-loader-mask {
+  position: relative;
+  z-index: 2;
+  width: 112px;
+  height: 136px;
+  clip-path: polygon(12% 8%, 50% 0, 88% 8%, 96% 42%, 82% 88%, 50% 100%, 18% 88%, 4% 42%);
+  border: 2px solid #a79b75;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.12), transparent 26%),
+    linear-gradient(90deg, #4f5a50 0 50%, #26332e 50%);
+  box-shadow: inset 0 0 24px rgba(0,0,0,.72), 0 0 34px rgba(157,199,177,.12);
+  transform: scale(.72) rotateY(90deg);
+  opacity: 0;
+  animation: doom-mask-in .9s .55s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.doom-mask-eye {
+  position: absolute;
+  top: 49px;
+  width: 30px;
+  height: 8px;
+  background: #080d0b;
+  border: 1px solid #b4aa82;
+  box-shadow: 0 0 9px rgba(157,199,177,.32);
+}
+
+.doom-mask-eye-left { left: 18px; transform: skewY(12deg); }
+.doom-mask-eye-right { right: 18px; transform: skewY(-12deg); }
+
+.doom-mask-bridge {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: 14px;
+  height: 62px;
+  transform: translateX(-50%);
+  border-left: 1px solid rgba(210,197,148,.48);
+  border-right: 1px solid rgba(210,197,148,.48);
+  background: rgba(10,15,13,.32);
+}
+
+.doom-mask-mouth {
+  position: absolute;
+  left: 29px;
+  right: 29px;
+  bottom: 18px;
+  height: 22px;
+  border: 1px solid rgba(210,197,148,.48);
+  background:
+    repeating-linear-gradient(90deg, #202824 0 7px, #7d8069 7px 9px);
+  clip-path: polygon(0 18%, 100% 0, 88% 100%, 12% 100%);
+}
+
+.doom-loader-crest {
+  position: absolute;
+  z-index: 4;
+  right: 8px;
+  bottom: 8px;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c1b183;
+  border-radius: 50%;
+  color: #d0c38f;
+  background: #111915;
+  font-family: "Noto Serif TC", serif;
+  font-size: 22px;
+  box-shadow: 0 0 24px rgba(184,154,98,.18);
+  opacity: 0;
+  transform: scale(.5);
+  animation: doom-crest-in .55s 1.5s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.doom-loader p {
+  margin: 18px 0 4px;
+  color: #b9aa7d;
+  font-size: 9px;
+  letter-spacing: .42em;
+}
+
+.doom-loader strong {
+  color: #dce8df;
+  font-size: 11px;
+  letter-spacing: .18em;
+}
+
+.doom-loader-progress {
+  width: 210px;
+  height: 2px;
+  margin-top: 18px;
+  overflow: hidden;
+  background: rgba(157,199,177,.12);
+}
+
+.doom-loader-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #728e7e, #d0c38f);
+  box-shadow: 0 0 12px rgba(157,199,177,.5);
+  transform-origin: left;
+  animation: doom-load 2.5s ease-in-out forwards;
+}
+
+@keyframes doom-grid {
+  from { opacity: 0; transform: perspective(420px) rotateX(62deg) scale(1.8) translateY(38%); }
+  to { opacity: .14; transform: perspective(420px) rotateX(62deg) scale(1.4) translateY(25%); }
+}
+
+@keyframes doom-spin { to { transform: rotate(360deg); } }
+@keyframes doom-pulse { to { box-shadow: 0 0 28px rgba(157,199,177,.12); } }
+@keyframes doom-mask-in {
+  to { opacity: 1; transform: scale(1) rotateY(0); }
+}
+@keyframes doom-crest-in {
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes doom-load {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doom-loader *,
+  .doom-loader-grid {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+.ting-page {
+  background:
+    linear-gradient(105deg, rgba(2, 8, 7, .97) 0%, rgba(5, 13, 11, .82) 52%, rgba(5, 13, 11, .42) 100%),
+    linear-gradient(rgba(13, 30, 24, .18), rgba(13, 30, 24, .18)),
+    url("../images/Memory/Dooms.png") 76% 18% / cover fixed no-repeat,
+    #050a09 !important;
+}
+
+.ting-page .ting-stage {
+  position: relative;
+  border: 1px solid rgba(164, 193, 166, .42);
+  background:
+    linear-gradient(135deg, rgba(166, 199, 177, .055), transparent 28%),
+    linear-gradient(315deg, rgba(184, 154, 98, .04), transparent 32%),
+    rgba(5, 10, 9, .88);
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, .72),
+    inset 0 0 0 7px rgba(150, 183, 162, .025),
+    inset 0 0 90px rgba(92, 130, 107, .035);
+}
+
+.ting-page .ting-stage::before,
+.ting-page .ting-stage::after {
+  width: 92px;
+  height: 92px;
+  border-width: 2px;
+  opacity: .9;
+  filter: drop-shadow(0 0 8px rgba(184, 154, 98, .12));
+}
+
+.ting-page .lock-panel {
+  border: 1px solid rgba(164, 193, 166, .28);
+  background:
+    linear-gradient(135deg, rgba(164, 193, 166, .035), transparent),
+    rgba(5, 12, 10, .92);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, .38),
+    inset 0 0 0 5px rgba(184, 154, 98, .025);
+}
+
+.ting-page .lock-icon {
+  position: relative;
+  display: grid;
+  border: 2px solid #b9a36f;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(198, 184, 137, .3) 0 4%, transparent 5%),
+    radial-gradient(circle, #6d6a50 0 54%, #242a24 55% 68%, #080d0b 69%);
+  box-shadow:
+    0 0 0 8px rgba(184, 154, 98, .08),
+    0 0 36px rgba(184, 154, 98, .12);
+}
+
+.ting-page .lock-icon span {
+  color: #d4c58f;
+  font-family: "Noto Serif TC", serif;
+  font-size: 34px;
+  text-shadow: 0 2px 0 #4e4a36;
+}
+
+.ting-page .doom-card {
+  position: relative;
+  grid-template-columns: 58px minmax(260px, 43%) 1fr;
+  min-height: 600px;
+  overflow: hidden;
+  border: 1px solid rgba(164, 193, 166, .34);
+  background:
+    linear-gradient(90deg, rgba(184, 154, 98, .04) 0 58px, transparent 58px),
+    linear-gradient(135deg, rgba(164, 193, 166, .06), transparent 38%),
+    rgba(5, 10, 9, .84);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .48);
+}
+
+.ting-page .doom-side-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 10px;
+  border-right: 1px solid rgba(184, 154, 98, .24);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 30px, rgba(164, 193, 166, .04) 31px),
+    rgba(184, 154, 98, .025);
+}
+
+.ting-page .doom-side-mark span {
+  writing-mode: vertical-rl;
+  color: #aa9a70;
+  font-size: 9px;
+  letter-spacing: .35em;
+}
+
+.ting-page .doom-side-mark b {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(184, 154, 98, .48);
+  border-radius: 50%;
+  color: #c7b985;
+  font-family: "Noto Serif TC", serif;
+  font-size: 10px;
+}
+
+.ting-page .doom-portrait {
+  min-height: 600px;
+  border-right: 1px solid rgba(164, 193, 166, .22);
+}
+
+.ting-page .doom-portrait img {
+  filter: saturate(.52) contrast(1.18) brightness(.68) sepia(.08);
+}
+
+.ting-page .doom-duo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+
+.ting-page .doom-duo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  filter: saturate(.58) contrast(1.16) brightness(.72) sepia(.06);
+}
+
+.ting-page .doom-duo-ej {
+  object-position: 50% 38%;
+  border-right: 1px solid rgba(208, 193, 143, .34);
+}
+
+.ting-page .doom-duo-ting {
+  object-position: 50% 28%;
+}
+
+.ting-page .doom-duo::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 49.5%, rgba(208, 193, 143, .28) 49.5%, rgba(208, 193, 143, .28) 50.5%, transparent 50.5%),
+    linear-gradient(0deg, rgba(5, 10, 9, .78), transparent 48%);
+  pointer-events: none;
+}
+
+.ting-page .doom-portrait::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 16px;
+  border: 1px solid rgba(208, 193, 143, .34);
+  pointer-events: none;
+  clip-path: polygon(0 0, 38% 0, 38% 1px, 62% 1px, 62% 0, 100% 0, 100% 100%, 62% 100%, 62% calc(100% - 1px), 38% calc(100% - 1px), 38% 100%, 0 100%);
+}
+
+.ting-page .doom-portrait-label {
+  position: absolute;
+  z-index: 3;
+  left: 26px;
+  bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  color: #edf5ef;
+  text-shadow: 0 2px 12px #000;
+}
+
+.ting-page .doom-portrait-label small {
+  color: #c3b98c;
+  font-size: 8px;
+  letter-spacing: .28em;
+}
+
+.ting-page .doom-portrait-label strong {
+  margin-top: 5px;
+  font-family: "Noto Serif TC", serif;
+  font-size: 27px;
+  letter-spacing: .12em;
+}
+
+.ting-page .doom-crest {
+  top: 26px;
+  right: 26px;
+  bottom: auto;
+  width: 64px;
+  height: 64px;
+  border: 2px solid rgba(208, 193, 143, .72);
+  background:
+    radial-gradient(circle, rgba(208, 193, 143, .14) 0 28%, transparent 29%),
+    rgba(5, 10, 9, .82);
+  box-shadow: 0 0 24px rgba(184, 154, 98, .12);
+}
+
+.ting-page .doom-copy {
+  position: relative;
+  padding: 54px clamp(28px, 4vw, 62px);
+  background:
+    radial-gradient(circle at 92% 8%, rgba(184, 154, 98, .07) 0 1px, transparent 2px),
+    linear-gradient(145deg, transparent 60%, rgba(164, 193, 166, .025));
+  background-size: 22px 22px, auto;
+}
+
+.ting-page .doom-emblem {
+  position: absolute;
+  right: 34px;
+  top: 24px;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(184, 154, 98, .44);
+  border-radius: 50%;
+  color: #bbaa7b;
+  font-family: "Noto Serif TC", serif;
+  font-size: 20px;
+  opacity: .8;
+}
+
+.ting-page .doom-kicker span {
+  color: #d1c48f;
+}
+
+.ting-page .doom-copy h1 {
+  font-size: clamp(52px, 7vw, 88px);
+  letter-spacing: .08em;
+  text-transform: none;
+}
+
+.ting-page .doom-copy blockquote {
+  border-left: 1px solid rgba(184, 154, 98, .38);
+  padding-left: 18px;
+  line-height: 2;
+}
+
+.ting-page .doom-back {
+  min-width: 150px;
+  border-color: rgba(164, 193, 166, .54);
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .ting-page {
+    background-position: 62% 16%;
+  }
+
+  .ting-page .ting-stage {
+    min-height: calc(100dvh - 16px);
+    padding: 24px 10px 12px;
+  }
+
+  .ting-page .lock-panel {
+    width: 100%;
+  }
+
+  .ting-page .doom-card {
+    grid-template-columns: 42px 1fr;
+    grid-template-rows: minmax(240px, 38dvh) auto;
+    min-height: calc(100dvh - 40px);
+  }
+
+  .ting-page .doom-side-mark {
+    grid-row: 1 / 3;
+    padding: 16px 4px;
+  }
+
+  .ting-page .doom-side-mark b {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ting-page .doom-portrait {
+    min-height: 240px;
+    grid-column: 2;
+    border-right: 0;
+    border-bottom: 1px solid rgba(164, 193, 166, .22);
+  }
+
+  .ting-page .doom-copy {
+    grid-column: 2;
+    padding: 24px 18px 20px;
+  }
+
+  .ting-page .doom-emblem {
+    right: 18px;
+    top: 18px;
+  }
+
+  .ting-page .doom-copy h1 {
+    max-width: calc(100% - 54px);
+    font-size: clamp(38px, 12vw, 54px);
+  }
+
+  .ting-page .doom-subtitle {
+    font-size: 11px;
+  }
+
+  .ting-page .doom-rule {
+    margin: 18px 0;
+  }
+
+  .ting-page .doom-copy blockquote {
+    font-size: 14px;
+  }
+
+  .ting-page .doom-signature {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .ting-page .doom-back {
+    margin-top: 20px;
+  }
+
+  .ting-page .doom-portrait-label {
+    left: 18px;
+    bottom: 18px;
+  }
+}
