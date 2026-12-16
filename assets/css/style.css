@@ -1533,23 +1533,6 @@ body::after {
   filter: saturate(.72) contrast(1.12) brightness(.78);
 }
 
-.doom-crest {
-  position: absolute;
-  z-index: 2;
-  right: 24px;
-  bottom: 24px;
-  width: 74px;
-  height: 74px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(184, 154, 98, .72);
-  border-radius: 50%;
-  color: #cbb989;
-  background: rgba(7, 11, 10, .84);
-  font-family: "Noto Serif TC", serif;
-  font-size: 27px;
-}
-
 .doom-copy {
   min-width: 0;
   padding: clamp(36px, 5vw, 70px);
@@ -1709,12 +1692,6 @@ body::after {
     margin-top: 24px;
   }
 
-  .doom-crest {
-    right: 14px;
-    bottom: 14px;
-    width: 58px;
-    height: 58px;
-  }
 }
 
 /* 靖雯：Hello Kitty 粉紅生日背景 */
@@ -2528,19 +2505,6 @@ body::after {
   letter-spacing: .12em;
 }
 
-.ting-page .doom-crest {
-  top: 26px;
-  right: 26px;
-  bottom: auto;
-  width: 64px;
-  height: 64px;
-  border: 2px solid rgba(208, 193, 143, .72);
-  background:
-    radial-gradient(circle, rgba(208, 193, 143, .14) 0 28%, transparent 29%),
-    rgba(5, 10, 9, .82);
-  box-shadow: 0 0 24px rgba(184, 154, 98, .12);
-}
-
 .ting-page .doom-copy {
   position: relative;
   padding: 54px clamp(28px, 4vw, 62px);
@@ -2639,6 +2603,10 @@ body::after {
   .ting-page .doom-copy h1 {
     max-width: calc(100% - 54px);
     font-size: clamp(38px, 12vw, 54px);
+  }
+
+  .ting-page .doom-desktop-break {
+    display: none;
   }
 
   .ting-page .doom-subtitle {
